@@ -1,0 +1,284 @@
+/* גופן כתב יד */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap');
+
+body {
+    background: linear-gradient(135deg, #fffbe7 0%, #ffe7fa 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+}
+
+/* מסגרת מרכזית */
+#container {
+    max-width: 700px;
+    margin: 40px auto 0 auto;
+    padding: 32px 16px 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* כותרות */
+h1, h3 {
+    font-family: 'Caveat', 'Segoe Script', cursive;
+    text-align: center;
+    color: #ff9800;
+    margin-bottom: 18px;
+    margin-top: 0;
+    font-size: 2.2em;
+    text-shadow: 0 2px 0 #fff17677;
+    letter-spacing: 2px;
+}
+
+/* שורת חיפוש והוספה */
+#search-row {
+    display: flex;
+    align-items: center;
+    gap: 6px; /* שינוי: ריווח קטן יותר */
+    margin: 0 auto 16px auto; /* שינוי: מרווח קטן יותר */
+    max-width: 400px; /* שינוי: שורה צרה יותר */
+    padding: 0 6px;
+}
+
+/* אינפוט חיפוש */
+#serchBtn {
+    font-family: 'Caveat', 'Segoe Script', cursive;
+    font-size: 1em; /* שינוי: קטן יותר */
+    border-radius: 10px; /* שינוי: קטן יותר */
+    border: none;
+    padding: 6px 8px; /* שינוי: קטן יותר */
+    background: #fffde7;
+    box-shadow: 2px 2px 8px #ffe08266;
+    transition: box-shadow 0.2s;
+    outline: none;
+    width: 90px; /* שינוי: קטן יותר */
+    min-width: 0;
+}
+#serchBtn:focus {
+    box-shadow: 2px 2px 12px #ffd54f99;
+}
+
+/* כפתור חיפוש */
+#serch {
+    background: #4dd0e1;
+    border: none;
+    border-radius: 50%;
+    width: 28px; /* שינוי: קטן יותר */
+    height: 28px; /* שינוי: קטן יותר */
+    font-size: 1.1em; /* שינוי: קטן יותר */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #fff;
+    box-shadow: 2px 2px 8px #4dd0e155;
+    transition: background 0.2s;
+    min-width: 28px;
+    min-height: 28px;
+}
+#serch::before {
+    content: "🔍";
+}
+#serch:hover {
+    background: #00bcd4;
+}
+
+/* כפתור הוספת מוצר */
+#addProduct {
+    background: #ffd54f;
+    border: none;
+    border-radius: 50%;
+    width: 28px; /* שינוי: קטן יותר */
+    height: 28px; /* שינוי: קטן יותר */
+    font-size: 1.1em; /* שינוי: קטן יותר */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #fff;
+    box-shadow: 2px 2px 8px #ffd54f55;
+    transition: background 0.2s;
+    margin-right: 0; /* שינוי: אין ריווח */
+    min-width: 28px;
+    min-height: 28px;
+}
+#addProduct::before {
+    content: "➕";
+}
+#addProduct:hover {
+    background: #ffb300;
+}
+
+/* רשימת מוצרים */
+#list {
+    list-style: none;
+    padding: 0 10px;
+    margin: 32px auto 0 auto;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* פתק מוצר */
+#list li {
+    font-family: 'Caveat', 'Segoe Script', cursive;
+    font-size: 1.3em;
+    background: linear-gradient(120deg, #fffde7 70%, #ffe7fa 100%);
+    border-radius: 18px 40px 18px 40px;
+    box-shadow: 2px 4px 18px #ffd54f33, 0 1px 0 #ffbfae;
+    display: flex;
+    align-items: center;
+    padding: 12px 18px;
+    min-height: 44px;
+    letter-spacing: 1px;
+    color: #ff9800;
+    position: relative;
+    border-left: 8px solid #4dd0e1;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+#list li:nth-child(4n+1) { background: linear-gradient(120deg, #fffde7 70%, #b2ffb2 100%); border-left-color: #81c784; }
+#list li:nth-child(4n+2) { background: linear-gradient(120deg, #ffe7fa 70%, #ffd54f 100%); border-left-color: #ffb300; }
+#list li:nth-child(4n+3) { background: linear-gradient(120deg, #e1f5fe 70%, #ffe7fa 100%); border-left-color: #4dd0e1; }
+#list li:hover {
+    /* box-shadow: 4px 8px 24px #ffd54f66;
+    transform: scale(1.03) rotate(-1deg); */
+        background: #fffde7; /* צבע אחיד */
+    border-left-color: #4dd0e1;
+}
+
+/* כפתור מחיקה - אייקון אשפה בלבד */
+.delete-btn {
+    background: #ffbfae;
+    border: none;
+    color: #fff;
+    font-size: 1.3em;
+    margin-right: 12px;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    box-shadow: 1px 2px 6px #ffbfae55;
+    transition: background 0.2s;
+}
+.delete-btn::before {
+    content: "🗑️";
+    font-size: 1.1em;
+}
+.delete-btn:hover {
+    background: #ff7043;
+}
+
+/* עיצוב אינפוטים של מוצר חדש */
+#detailsOfProduct {
+    display: flex;
+    gap: 6px; /* שינוי: ריווח קטן יותר */
+    align-items: center;
+    margin: 12px auto 0 auto; /* שינוי: מרווח קטן יותר */
+    max-width: 400px; /* שינוי: שורה צרה יותר */
+    padding: 6px 8px; /* שינוי: קטן יותר */
+    background: #e1f5fe99;
+    border-radius: 16px;
+    box-shadow: 2px 2px 12px #4dd0e122;
+}
+#detailsOfProduct input {
+    font-family: 'Caveat', 'Segoe Script', cursive;
+    font-size: 1em; /* שינוי: קטן יותר */
+    border-radius: 10px; /* שינוי: קטן יותר */
+    border: none;
+    padding: 6px 8px; /* שינוי: קטן יותר */
+    background: #fffde7;
+    box-shadow: 2px 2px 8px #ffd54f44;
+    outline: none;
+    transition: box-shadow 0.2s;
+    width: 80px; /* שינוי: קטן יותר */
+    min-width: 0;
+}
+#detailsOfProduct input:focus {
+    box-shadow: 2px 2px 12px #ffd54f99;
+}
+#sendPost {
+    background: #81c784;
+    border: none;
+    border-radius: 50%;
+    width: 28px; /* שינוי: קטן יותר */
+    height: 28px; /* שינוי: קטן יותר */
+    font-size: 1.1em; /* שינוי: קטן יותר */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #fff;
+    box-shadow: 2px 2px 8px #81c78455;
+    transition: background 0.2s;
+    min-width: 28px;
+    min-height: 28px;
+}
+#sendPost::before {
+    content: "✔️";
+}
+#sendPost:hover {
+    background: #388e3c;
+}
+
+/* כפתור יציאה */
+#logOutButton {
+    background: #fffde7;
+    border: none;
+    border-radius: 10px; /* שינוי: קטן יותר */
+    font-family: 'Caveat', 'Segoe Script', cursive;
+    font-size: 0.95em; /* שינוי: קטן יותר */
+    color: #ff9800;
+    padding: 4px 12px; /* שינוי: קטן יותר */
+    cursor: pointer;
+    margin: 0 0 12px 0; /* שינוי: קטן יותר */
+    box-shadow: 1px 2px 8px #ffd54f55;
+    transition: background 0.2s, color 0.2s;
+    min-width: 0;
+    min-height: 0;
+}
+#logOutButton:hover {
+    background: #ffd54f;
+    color: #fff;
+}
+
+/* הודעות */
+#messageLogin, #messageSignUP {
+    color: #ff7043;
+    font-family: 'Caveat', 'Segoe Script', cursive;
+    text-align: center;
+    margin: 8px 0;
+    font-size: 1.1em;
+}
+
+/* כפתורי מעבר */
+#btnDiv button {
+    font-family: 'Caveat', 'Segoe Script', cursive;
+    font-size: 1em; /* שינוי: קטן יותר */
+    border-radius: 10px; /* שינוי: קטן יותר */
+    border: none;
+    padding: 4px 10px; /* שינוי: קטן יותר */
+    background: #ffe7fa;
+    margin: 4px 0; /* שינוי: קטן יותר */
+    box-shadow: 1px 2px 8px #ffbfae55;
+    transition: background 0.2s;
+    color: #ff9800;
+    white-space: nowrap; /* שינוי: לא יגלוש */
+    max-width: 120px; /* שינוי: לא יגלוש */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#btnDiv button:hover {
+    background: #ffd54f;
+    color: #fff;
+}
+
+button#serch,
+button#addProduct,
+button#sendPost {
+    font-size: 14px;      /* גודל טקסט קטן יותר */
+    padding: 18px 36px;   /* כפתור גדול יותר */
+    min-width: 30px;     /* רוחב מינימלי */
+    min-height: 35px;     /* גובה מינימלי */
+} 

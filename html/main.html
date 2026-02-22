@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY LIST</title>
+    <link rel="stylesheet" href="../css/app.css">
+</head>
+
+<body dir="rtl">
+    <template id="logIn">
+        <h3>לכניסה:</h3>
+        <input type="email" name="mail" id="mailLogIn" placeholder="דואר אלקטרוני:" required />
+        <input type="password" id="passwordLogin" name="password" placeholder="סיסמה:" required>
+        <div id="messageLogin"></div>
+        <div id="btnDiv">
+            <button id="sendBtn" onclick="logIn()">להתחברות</button>
+            <br>
+            <button id="btnToSighUp" onclick="nextPage('signUp', false)">משתמש חדש? להרשמה</button>
+        </div>
+    </template>
+    <template id="signUp">
+        <h3>להרשמה:</h3>
+        <input type="text" name="name" id="nameSighnUp" placeholder="שם:" required />
+        <input type="email" name="mail" id="mailSighnUp" placeholder="דואר אלקטרוני:" required />
+        <input type="password" name="password" id="passwordSighnUp" placeholder="סיסמה:" required />
+        <div id="messageSignUP"></div>
+        <div id="btnDiv">
+            <button id="btnSignUp" onclick="signUp()">להתחברות</button>
+            <br>
+            <button id="btnToLogIn" onclick="nextPage('logIn', false)">לכניסה עם משתמש קיים</button>
+        </div>
+    </template>
+    <template id="listDiv">
+        <h1>הקניות שלי</h1>
+        <button id="logOutButton" onclick="logOut()">log out</button>
+        <div id="enterMessage"></div>
+        <div id="search-row">
+            <button id="serch" onclick="createRequestGet()"></button>
+            <input id="serchBtn" type="text" placeholder="חיפוש...">
+        </div>
+        <ul id="list"></ul>
+        <div id="errorDiv"></div>
+        <button id="addProduct" onclick="changeDisplayOfAdd(1)"></button>
+        <div id="detailsOfProduct">
+            <input id="name" placeholder="שם המוצר">
+            <input id="amount" placeholder="כמות">
+            <button id="sendPost" onclick="changeDisplayOfAdd(0)"></button>
+        </div>
+    </template>
+    <div id="container">
+    </div>
+</body>
+<script defer src="../js/app.js"></script>
+<script defer src="../js/FAJAX.js"></script>
+<script defer src="../js/ListServer.js"></script>
+<script defer src="../js/dbList.js"></script>
+<script defer src="../js/network.js"></script>
+<script defer src="../js/Product.js"></script>
+<script defer src="../js/Client.js"></script>
+<script defer src="../js/logInSignUp.js"></script>
+<script defer src="../js/userDB.js"></script>
+<script defer src="../js/userServer.js"></script>
+<script defer src="../js/spa.js"></script>
+
+
+
+
+
+</html>
